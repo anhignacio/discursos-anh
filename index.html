@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discursos de Incorporación — Academia Nacional de la Historia</title>
+  <style>
+    :root {
+      --anh-primary: #1e3a5f;
+      --anh-primary-hover: #142842;
+      --anh-accent: #8c6239;
+      --anh-bg: #ffffff;
+      --anh-surface: #f8fafc;
+      --anh-border: #e2e8f0;
+      --anh-text: #1e293b;
+      --anh-muted: #64748b;
+      --anh-radius: 10px;
+      --anh-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: var(--anh-text);
+      line-height: 1.5;
+    }
+
+    .anh-hero {
+      background: linear-gradient(135deg, var(--anh-primary) 0%, #0f233c 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--anh-accent);
+    }
+
+    .anh-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .anh-hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 700;
+    }
+
+    .anh-hero p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 14.5px;
+    }
+
+    .anh-wrapper {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .anh-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--anh-surface);
+      padding: 16px;
+      border-radius: var(--anh-radius);
+      border: 1px solid var(--anh-border);
+      margin-bottom: 14px;
+      box-shadow: var(--anh-shadow);
+    }
+
+    .anh-search-box {
+      display: flex;
+      gap: 8px;
+      flex: 1 1 320px;
+    }
+
+    .anh-input,
+    .anh-select {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--anh-text);
+      width: 100%;
+    }
+
+    .anh-select { width: auto; }
+
+    .anh-input:focus,
+    .anh-select:focus {
+      outline: none;
+      border-color: var(--anh-primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .anh-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .anh-count {
+      font-size: 13px;
+      color: var(--anh-muted);
+      font-weight: 600;
+    }
+
+    .anh-btn-primary,
+    .anh-btn-secondary,
+    .anh-btn-view,
+    .anh-btn-pdf {
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 14px;
+    }
+
+    .anh-btn-primary { background: var(--anh-primary); color: #fff; }
+    .anh-btn-primary:hover { background: var(--anh-primary-hover); }
+    .anh-btn-secondary { background: #e2e8f0; color: #334155; }
+    .anh-btn-secondary:hover { background: #cbd5e1; }
+
+    .anh-btn-view {
+      background: rgba(30, 58, 95, 0.08);
+      color: var(--anh-primary);
+      padding: 6px 12px;
+    }
+    .anh-btn-view:hover { background: var(--anh-primary); color: #fff; }
+
+    .anh-btn-pdf {
+      background: #991b1b;
+      color: #fff;
+      margin-top: 10px;
+      padding: 9px 15px;
+    }
+    .anh-btn-pdf:hover { background: #7f1d1d; }
+
+    .anh-badge-ready {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .anh-table-container {
+      background: var(--anh-bg);
+      border: 1px solid var(--anh-border);
+      border-radius: var(--anh-radius);
+      box-shadow: var(--anh-shadow);
+      overflow-x: auto;
+    }
+
+    .anh-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .anh-table thead {
+      background: var(--anh-primary);
+      color: #ffffff;
+    }
+
+    .anh-table th {
+      padding: 14px 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .anh-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--anh-border);
+      vertical-align: middle;
+    }
+
+    .anh-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .anh-table tbody tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    .anh-badge-sillon {
+      display: inline-block;
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .anh-empty {
+      padding: 36px;
+      text-align: center;
+      color: var(--anh-muted);
+      font-size: 15px;
+    }
+
+    .anh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 64px 20px 32px;
+      overflow-y: auto;
+      z-index: 999999;
+    }
+
+    .anh-modal-backdrop.is-open { display: flex; }
+
+    .anh-modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      margin: auto 0;
+    }
+
+    .anh-modal-header {
+      background: var(--anh-primary);
+      color: #ffffff;
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .anh-modal-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .anh-modal-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .anh-modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .anh-modal-body {
+      padding: 26px 28px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .anh-ficha-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+    }
+
+    .anh-ficha-label {
+      font-weight: 700;
+      color: var(--anh-primary);
+      min-width: 185px;
+    }
+
+    .anh-ficha-value { color: var(--anh-text); flex: 1; }
+    .anh-divider { border: 0; border-top: 1px solid var(--anh-border); margin: 20px 0; }
+
+    .anh-discurso-block {
+      margin-bottom: 20px;
+      background: var(--anh-surface);
+      padding: 18px 20px;
+      border-radius: 10px;
+      border-left: 4px solid var(--anh-accent);
+    }
+
+    .anh-discurso-block:last-child { margin-bottom: 4px; }
+    .anh-discurso-block h4 { margin: 0 0 8px 0; font-size: 15px; color: var(--anh-primary); }
+    .anh-discurso-subtitle { margin: 0 0 8px 0; font-size: 13.5px; font-weight: 600; color: #334155; }
+    .anh-discurso-text { margin: 0; font-size: 14px; color: #475569; }
+
+    .anh-modal-footer {
+      padding: 16px 28px;
+      background: var(--anh-surface);
+      border-top: 1px solid var(--anh-border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 640px) {
+      .anh-modal-backdrop { padding: 48px 12px 20px; }
+      .anh-modal-body { padding: 20px 18px; }
+      .anh-ficha-label { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="anh-hero">
+    <div class="anh-hero-inner">
+      <h1>Discursos de Incorporación</h1>
+      <p>Academia Nacional de la Historia — Directorio cronológico de académicos y sillones</p>
+    </div>
+  </header>
+
+  <main id="anh-directorio-app" class="anh-wrapper">
+    <div class="anh-toolbar">
+      <div class="anh-search-box">
+        <input
+          type="text"
+          id="anh-search-input"
+          class="anh-input"
+          placeholder="Buscar por nombre, apellido, sillón o año (ej. 1888, Briceño, Sillón B)..."
+          aria-label="Buscar académico, sillón o fecha"
+        />
+        <button type="button" id="anh-clear-btn" class="anh-btn-secondary">Limpiar</button>
+      </div>
+
+      <div class="anh-filters">
+        <select id="anh-sillon-filter" class="anh-select" aria-label="Filtrar por sillón">
+          <option value="">Todos los sillones</option>
+          <option value="A">Sillón Letra "A"</option>
+          <option value="B">Sillón Letra "B"</option>
+          <option value="C">Sillón Letra "C"</option>
+          <option value="D">Sillón Letra "D"</option>
+          <option value="E">Sillón Letra "E"</option>
+          <option value="F">Sillón Letra "F"</option>
+          <option value="G">Sillón Letra "G"</option>
+          <option value="H">Sillón Letra "H"</option>
+          <option value="I">Sillón Letra "I"</option>
+          <option value="J">Sillón Letra "J"</option>
+          <option value="K">Sillón Letra "K"</option>
+          <option value="L">Sillón Letra "L"</option>
+          <option value="LL">Sillón Letra "LL"</option>
+          <option value="M">Sillón Letra "M"</option>
+          <option value="N">Sillón Letra "N"</option>
+          <option value="O">Sillón Letra "O"</option>
+          <option value="P">Sillón Letra "P"</option>
+          <option value="Q">Sillón Letra "Q"</option>
+          <option value="R">Sillón Letra "R"</option>
+          <option value="S">Sillón Letra "S"</option>
+          <option value="T">Sillón Letra "T"</option>
+          <option value="V">Sillón Letra "V"</option>
+          <option value="X">Sillón Letra "X"</option>
+          <option value="Y">Sillón Letra "Y"</option>
+          <option value="Z">Sillón Letra "Z"</option>
+        </select>
+        <span id="anh-result-count" class="anh-count">Cargando registros...</span>
+      </div>
+    </div>
+
+    <div class="anh-table-container">
+      <table class="anh-table" id="anh-academicos-table">
+        <thead>
+          <tr>
+            <th>Sillón</th>
+            <th>Año de incorporación</th>
+            <th>Nombres y apellidos</th>
+            <th>Discurso y contestación</th>
+          </tr>
+        </thead>
+        <tbody id="anh-table-body"></tbody>
+      </table>
+      <div id="anh-empty-state" class="anh-empty" style="display: none;">
+        No se encontraron registros que coincidan con tu búsqueda.
+      </div>
+    </div>
+
+    <div id="anh-modal" class="anh-modal-backdrop" role="dialog" aria-modal="true">
+      <div class="anh-modal-card">
+        <div class="anh-modal-header">
+          <div>
+            <span class="anh-modal-badge" id="anh-modal-sillon">Sillón</span>
+            <h3 id="anh-modal-title" class="anh-modal-title">Nombre del Académico</h3>
+          </div>
+          <button type="button" id="anh-modal-close" class="anh-modal-close" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <div class="anh-modal-body">
+          <div class="anh-ficha-row">
+            <span class="anh-ficha-label">Nombre completo:</span>
+            <span id="anh-ficha-nombre" class="anh-ficha-value"></span>
+          </div>
+          <div class="anh-ficha-row">
+            <span class="anh-ficha-label">Sillón:</span>
+            <span id="anh-ficha-sillon-text" class="anh-ficha-value"></span>
+          </div>
+          <div class="anh-ficha-row">
+            <span class="anh-ficha-label">Fecha de incorporación:</span>
+            <span id="anh-ficha-fecha" class="anh-ficha-value"></span>
+          </div>
+
+          <hr class="anh-divider" />
+
+          <div class="anh-discurso-block">
+            <h4>Discurso de incorporación</h4>
+            <p id="anh-ficha-titulo-discurso" class="anh-discurso-subtitle"></p>
+            <div id="anh-ficha-discurso-inc" class="anh-discurso-text"></div>
+          </div>
+
+          <div class="anh-discurso-block">
+            <h4>Discurso de contestación</h4>
+            <p id="anh-ficha-autor-contestacion" class="anh-discurso-subtitle"></p>
+            <div id="anh-ficha-discurso-cont" class="anh-discurso-text"></div>
+          </div>
+        </div>
+
+        <div class="anh-modal-footer">
+          <button type="button" id="anh-modal-close-btn" class="anh-btn-primary">Cerrar ficha</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRgfaTH_OyVFVGUeZG6424DDpPWXfLB67ZcnG8Rt9nvUmRt51Gx8oXqUomcLZ9dhTjSUHVkP0MmKAIP/pub?gid=744336550&single=true&output=csv";
+
+      const DATOS_RESPALDO = [
+        {"id": 1, "sillon": "B", "anio": 1888, "nombre": "Vicente", "apellido": "Coronado", "fecha_incorporacion": "Miembro Fundador (Resolución 21/11/1888)", "titulo_discurso": "", "url_discurso": "", "autor_contestacion": "", "url_contestacion": ""},
+        {"id": 2, "sillon": "C", "anio": 1888, "nombre": "José de", "apellido": "Briceño", "fecha_incorporacion": "Miembro Fundador (Resolución 19/11/1888)", "titulo_discurso": "", "url_discurso": "", "autor_contestacion": "", "url_contestacion": ""}
+      ];
+
+      let records = sortChronologically(DATOS_RESPALDO);
+
+      const tbody = document.getElementById("anh-table-body");
+      const searchInput = document.getElementById("anh-search-input");
+      const clearBtn = document.getElementById("anh-clear-btn");
+      const sillonFilter = document.getElementById("anh-sillon-filter");
+      const countLabel = document.getElementById("anh-result-count");
+      const emptyState = document.getElementById("anh-empty-state");
+      const modal = document.getElementById("anh-modal");
+
+      function sortChronologically(list) {
+        return [...list].sort((a, b) => {
+          const yearA = Number(a.anio) || 0;
+          const yearB = Number(b.anio) || 0;
+          if (yearA !== yearB) return yearA - yearB;
+          return (Number(a.id) || 0) - (Number(b.id) || 0);
+        });
+      }
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function parseCSV(csvText) {
+        const rows = [];
+        let row = [];
+        let current = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < csvText.length; i++) {
+          const char = csvText[i];
+          const next = csvText[i + 1];
+
+          if (char === '"' && inQuotes && next === '"') {
+            current += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = !inQuotes;
+          } else if (char === "," && !inQuotes) {
+            row.push(current);
+            current = "";
+          } else if ((char === "\n" || char === "\r") && !inQuotes) {
+            if (char === "\r" && next === "\n") i++;
+            row.push(current);
+            if (row.some(cell => cell.trim() !== "")) rows.push(row);
+            row = [];
+            current = "";
+          } else {
+            current += char;
+          }
+        }
+        if (current.length > 0 || row.length > 0) {
+          row.push(current);
+          if (row.some(cell => cell.trim() !== "")) rows.push(row);
+        }
+
+        if (rows.length < 2) return [];
+        const headers = rows[0].map(h => h.trim().toLowerCase());
+        return rows.slice(1).map((cols, index) => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (cols[idx] || "").trim();
+          });
+          return {
+            id: Number(obj.id) || (index + 1),
+            sillon: (obj.sillon || "").toUpperCase(),
+            anio: Number(obj.anio) || 0,
+            nombre: obj.nombre || "",
+            apellido: obj.apellido || "",
+            fecha_incorporacion: obj.fecha_incorporacion || "",
+            titulo_discurso: obj.titulo_discurso || "",
+            url_discurso: obj.url_discurso || "",
+            autor_contestacion: obj.autor_contestacion || "",
+            url_contestacion: obj.url_contestacion || ""
+          };
+        }).filter(item => item.nombre || item.apellido);
+      }
+
+      async function loadFromGoogleSheets() {
+        if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.trim()) return;
+        try {
+          const sep = GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${GOOGLE_SHEET_CSV_URL.trim()}${sep}t=${Date.now()}`);
+          if (!res.ok) return;
+          const text = await res.text();
+          const parsed = parseCSV(text);
+          if (parsed.length > 0) {
+            records = sortChronologically(parsed);
+            filterData();
+          }
+        } catch (err) {
+          console.warn("No se pudo cargar Google Sheets, usando respaldo:", err);
+        }
+      }
+
+      function renderTable(items) {
+        tbody.innerHTML = "";
+        if (items.length === 0) {
+          emptyState.style.display = "block";
+          countLabel.textContent = "0 resultados";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        countLabel.textContent = `${items.length} ${items.length === 1 ? "académico" : "académicos"}`;
+
+        items.forEach((item) => {
+          const hasPdf = Boolean(item.url_discurso || item.url_contestacion);
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="anh-badge-sillon">Sillón "${item.sillon}"</span></td>
+            <td><strong>${item.anio}</strong></td>
+            <td>${item.nombre} <strong>${item.apellido}</strong></td>
+            <td>
+              <button type="button" class="anh-btn-view">Ver ficha y discursos</button>
+              ${hasPdf ? '<span class="anh-badge-ready">PDF disponible</span>' : ''}
+            </td>
+          `;
+          tr.addEventListener("click", () => openPublicModal(item));
+          tbody.appendChild(tr);
+        });
+      }
+
+      function filterData() {
+        const query = normalizeText(searchInput.value.trim());
+        const selectedSillon = sillonFilter.value;
+        const filtered = sortChronologically(records).filter((item) => {
+          const matchesSillon = !selectedSillon || item.sillon === selectedSillon;
+          if (!matchesSillon) return false;
+          if (!query) return true;
+          const searchable = normalizeText(
+            `${item.nombre} ${item.apellido} sillón ${item.sillon} ${item.anio} ${item.fecha_incorporacion}`
+          );
+          return searchable.includes(query);
+        });
+        renderTable(filtered);
+      }
+
+      function openPublicModal(item) {
+        const fullName = `${item.nombre} ${item.apellido}`;
+        document.getElementById("anh-modal-sillon").textContent = `Sillón Letra "${item.sillon}"`;
+        document.getElementById("anh-modal-title").textContent = fullName;
+        document.getElementById("anh-ficha-nombre").textContent = fullName;
+        document.getElementById("anh-ficha-sillon-text").textContent = `Sillón Letra "${item.sillon}"`;
+        document.getElementById("anh-ficha-fecha").textContent = item.fecha_incorporacion;
+
+        const tituloEl = document.getElementById("anh-ficha-titulo-discurso");
+        tituloEl.textContent = item.titulo_discurso || "";
+        tituloEl.style.display = item.titulo_discurso ? "block" : "none";
+
+        const incEl = document.getElementById("anh-ficha-discurso-inc");
+        incEl.innerHTML = item.url_discurso
+          ? `<a href="${item.url_discurso}" target="_blank" rel="noopener noreferrer" class="anh-btn-pdf">📄 Leer / Descargar Discurso de Incorporación (PDF)</a>`
+          : "En proceso de digitalización / Pendiente por enlazar.";
+
+        const autorContEl = document.getElementById("anh-ficha-autor-contestacion");
+        autorContEl.textContent = item.autor_contestacion || "";
+        autorContEl.style.display = item.autor_contestacion ? "block" : "none";
+
+        const contEl = document.getElementById("anh-ficha-discurso-cont");
+        contEl.innerHTML = item.url_contestacion
+          ? `<a href="${item.url_contestacion}" target="_blank" rel="noopener noreferrer" class="anh-btn-pdf">📄 Leer / Descargar Discurso de Contestación (PDF)</a>`
+          : "En proceso de digitalización / Pendiente por enlazar.";
+
+        modal.classList.add("is-open");
+      }
+
+      searchInput.addEventListener("input", filterData);
+      sillonFilter.addEventListener("change", filterData);
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        sillonFilter.value = "";
+        filterData();
+      });
+
+      document.getElementById("anh-modal-close").addEventListener("click", () => modal.classList.remove("is-open"));
+      document.getElementById("anh-modal-close-btn").addEventListener("click", () => modal.classList.remove("is-open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("is-open"); });
+
+      filterData();
+      loadFromGoogleSheets();
+    })();
+  </script>
+</body>
+</html>
